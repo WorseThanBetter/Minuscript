@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://dnt8km2qvjw5c" path="res://assets/MainMusic.mp3" id="2_jyhfs"]
 [ext_resource type="FontFile" uid="uid://bvshlc816o8dc" path="res://assets/PhantomGuardiansCoolGamingBold-q2Rlx.otf" id="5_tbgi4"]
 [ext_resource type="AudioStream" uid="uid://cxrk1dw4cyt7h" path="res://assets/Hearing.mp3" id="5_tefeu"]
+[ext_resource type="AudioStream" uid="uid://5ks2drpjb6ww" path="res://assets/FACE_PIANO.mp3" id="3_sugp2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o5qli"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -64,6 +65,31 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 "
+[sub_resource type="BoxMesh" id="BoxMesh_jyhfs"]
+size = Vector3(1.5522461, 2.7285156, 1)
+
+[sub_resource type="GDScript" id="GDScript_sugp2"]
+script/source = "extends AudioStreamPlayer3D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="BoxMesh" id="BoxMesh_5ngj4"]
+size = Vector3(1.5522461, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5sdr6"]
+size = Vector3(0.3154297, 2.3928833, 3.0447998)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sugp2"]
+size = Vector3(0.3154297, 2.3928833, 3.0447998)
 
 [node name="main" type="Node3D" unique_id=1250407474]
 
@@ -89,6 +115,26 @@ script = ExtResource("2_0wfyh")
 solution = "gateway"
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Gate" unique_id=901372193]
+[node name="player" parent="Ground" unique_id=1314175734 instance=ExtResource("1_o5qli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43622065, 1.0095215, 5.2767878)
+
+[node name="Audio" type="Node3D" parent="." unique_id=1678059396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4049149, 0)
+script = ExtResource("2_0wfyh")
+solution = "audio"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Audio" unique_id=175504587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27612305, -0.8642578, 0)
+mesh = SubResource("BoxMesh_jyhfs")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Audio" unique_id=937949808]
+stream = ExtResource("3_sugp2")
+attenuation_model = 1
+volume_db = -30.0
+autoplay = true
+max_distance = 10.0
+parameters/looping = true
+script = SubResource("GDScript_sugp2")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Gate/StaticBody3D" unique_id=774153038]
 transform = Transform3D(0.99272424, 0, -0.12041021, 0, 1, 0, 0.12041021, 0, 0.99272424, -4.757573, 1.2227082, 2.5189404)
@@ -300,3 +346,16 @@ mesh = SubResource("BoxMesh_8hru2")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AudioPuzzles/Geometry/Wall5" unique_id=1557402097]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 4.5)
 shape = SubResource("BoxShape3D_tefeu")
+[node name="Gate" type="Node3D" parent="." unique_id=561829839]
+script = ExtResource("2_0wfyh")
+solution = "gateway"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Gate" unique_id=901372193]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Gate/StaticBody3D" unique_id=774153038]
+transform = Transform3D(0.99272424, 0, -0.12041021, 0, 1, 0, 0.12041021, 0, 0.99272424, -4.757573, 1.2227082, 2.5189404)
+mesh = SubResource("BoxMesh_5sdr6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Gate/StaticBody3D" unique_id=1300313248]
+transform = Transform3D(0.99272424, 0, -0.12041021, 0, 1, 0, 0.12041021, 0, 0.99272424, -4.757573, 1.2227082, 2.5189404)
+shape = SubResource("BoxShape3D_sugp2")

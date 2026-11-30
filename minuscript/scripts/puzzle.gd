@@ -6,6 +6,8 @@ extends Node
 func _ready() -> void:
 	GM.word_dict[solution.to_lower()] = self
 	
-func destroy(Node):
-	queue_free()
+func destroy():
+	destroy_without_effects()
 	
+func destroy_without_effects():
+	queue_free()
