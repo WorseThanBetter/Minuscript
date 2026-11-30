@@ -1,15 +1,23 @@
 [gd_scene format=3 uid="uid://dirv0q16ubfi7"]
 
 [ext_resource type="PackedScene" uid="uid://cq2dcgivob5ed" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://b1mfl476rwjtn" path="res://assets/sky_44_2k.png" id="1_tefeu"]
 [ext_resource type="Script" uid="uid://b7mtg3ka4s6xy" path="res://scripts/puzzle.gd" id="2_0wfyh"]
-[ext_resource type="AudioStream" uid="uid://5ks2drpjb6ww" path="res://assets/FACE_PIANO.mp3" id="3_sugp2"]
+[ext_resource type="AudioStream" uid="uid://dnt8km2qvjw5c" path="res://assets/MainMusic.mp3" id="2_jyhfs"]
+[ext_resource type="FontFile" uid="uid://bvshlc816o8dc" path="res://assets/PhantomGuardiansCoolGamingBold-q2Rlx.otf" id="5_tbgi4"]
+[ext_resource type="AudioStream" uid="uid://cxrk1dw4cyt7h" path="res://assets/Hearing.mp3" id="5_tefeu"]
+[ext_resource type="AudioStream" uid="uid://lk14x1wvwvh1" path="res://assets/Hidden.mp3" id="7_choun"]
+[ext_resource type="AudioStream" uid="uid://bgi1e80t3lx64" path="res://assets/Whisper.mp3" id="7_o6xl0"]
+[ext_resource type="AudioStream" uid="uid://fdhrv17trhl3" path="res://assets/Literature.mp3" id="7_ya4ey"]
+[ext_resource type="AudioStream" uid="uid://cvpm5wut056ab" path="res://assets/Overlapping.mp3" id="8_85g3d"]
+[ext_resource type="AudioStream" uid="uid://dopfwi1cv8yqh" path="res://assets/Simultaneous.mp3" id="9_choun"]
+[ext_resource type="AudioStream" uid="uid://2vtemw11joie" path="res://assets/AudioEnd.mp3" id="12_eb6dy"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o5qli"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_5ngj4"]
+panorama = ExtResource("1_tefeu")
 
 [sub_resource type="Sky" id="Sky_0wfyh"]
-sky_material = SubResource("ProceduralSkyMaterial_o5qli")
+sky_material = SubResource("PanoramaSkyMaterial_5ngj4")
 
 [sub_resource type="Environment" id="Environment_sugp2"]
 background_mode = 2
@@ -22,8 +30,26 @@ size = Vector3(100, 0.5, 100)
 [sub_resource type="BoxShape3D" id="BoxShape3D_0wfyh"]
 size = Vector3(100, 0.5, 100)
 
-[sub_resource type="BoxMesh" id="BoxMesh_jyhfs"]
-size = Vector3(1.5522461, 2.7285156, 1)
+[sub_resource type="BoxMesh" id="BoxMesh_5ngj4"]
+size = Vector3(6, 5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tbgi4"]
+size = Vector3(6.817505, 3.507721, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8hru2"]
+size = Vector3(1, 6, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tefeu"]
+size = Vector3(1, 6, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o6xl0"]
+size = Vector3(1, 6, 7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o6xl0"]
+size = Vector3(1, 6, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tbgi4"]
+size = Vector3(6.817505, 3.507721, 1)
 
 [sub_resource type="GDScript" id="GDScript_sugp2"]
 script/source = "extends AudioStreamPlayer3D
@@ -39,14 +65,25 @@ func _process(delta: float) -> void:
 	pass
 "
 
-[sub_resource type="BoxMesh" id="BoxMesh_5ngj4"]
-size = Vector3(1.5522461, 1, 1)
+[sub_resource type="BoxMesh" id="BoxMesh_85g3d"]
+size = Vector3(1, 6, 18)
 
-[sub_resource type="BoxMesh" id="BoxMesh_5sdr6"]
-size = Vector3(0.3154297, 2.3928833, 3.0447998)
+[sub_resource type="BoxShape3D" id="BoxShape3D_choun"]
+size = Vector3(1, 6, 18)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_sugp2"]
-size = Vector3(0.3154297, 2.3928833, 3.0447998)
+[sub_resource type="BoxMesh" id="BoxMesh_ya4ey"]
+size = Vector3(1, 6, 38)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ya4ey"]
+size = Vector3(1, 6, 38)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ngj4"]
+transparency = 1
+albedo_color = Color(0.6465309, 0.66451657, 0.7112793, 0.7607843)
+
+[sub_resource type="BoxMesh" id="BoxMesh_trceg"]
+material = SubResource("StandardMaterial3D_5ngj4")
+size = Vector3(1, 6, 18)
 
 [node name="main" type="Node3D" unique_id=1250407474]
 
@@ -67,45 +104,445 @@ mesh = SubResource("BoxMesh_hd2bn")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24047852, 0)
 shape = SubResource("BoxShape3D_0wfyh")
 
-[node name="player" parent="Ground" unique_id=1314175734 instance=ExtResource("1_o5qli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43622065, 1.0095215, 5.2767878)
+[node name="player" parent="." unique_id=49981200 instance=ExtResource("1_o5qli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.031473637, 1.0095215, 3.8492136)
 
-[node name="Audio" type="Node3D" parent="." unique_id=1678059396]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4049149, 0)
-script = ExtResource("2_0wfyh")
-solution = "audio"
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Audio" unique_id=175504587]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27612305, -0.8642578, 0)
-mesh = SubResource("BoxMesh_jyhfs")
-
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Audio" unique_id=937949808]
-stream = ExtResource("3_sugp2")
-attenuation_model = 1
-volume_db = -30.0
+[node name="MainMusic" type="AudioStreamPlayer" parent="player" unique_id=545103332]
+stream = ExtResource("2_jyhfs")
+volume_db = -40.0
 autoplay = true
-max_distance = 10.0
 parameters/looping = true
-script = SubResource("GDScript_sugp2")
 
-[node name="Hello" type="Node3D" parent="." unique_id=1006290050]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.545807, 3.4049149, 0)
+[node name="IntroPuzzles" type="Node3D" parent="." unique_id=1841962715]
+
+[node name="Hello" type="StaticBody3D" parent="IntroPuzzles" unique_id=523089031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.545807, 3.4049149, 6.561732)
 script = ExtResource("2_0wfyh")
 solution = "hello"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Hello" unique_id=224917313]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="IntroPuzzles/Hello" unique_id=224917313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.008094, -1.5740249, 2.0954232)
 mesh = SubResource("BoxMesh_5ngj4")
 
-[node name="Gate" type="Node3D" parent="." unique_id=561829839]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="IntroPuzzles/Hello" unique_id=917931253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.231971, -1.5740249, 2.0954235)
+shape = SubResource("BoxShape3D_tbgi4")
+
+[node name="Label3D" type="Label3D" parent="IntroPuzzles/Hello" unique_id=537996026]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.1680493, -1.4024682, 1.4969182)
+modulate = Color(0.3933107, 0.5835699, 0.2340101, 1)
+text = "HELLO"
+font = ExtResource("5_tbgi4")
+font_size = 256
+
+[node name="IntroGeometry" type="Node3D" parent="." unique_id=1353760794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.716354, 0, 0)
+
+[node name="Tutorial Area" type="Node3D" parent="IntroGeometry" unique_id=276634440]
+
+[node name="Tutorial" type="Label3D" parent="IntroGeometry/Tutorial Area" unique_id=1993777158]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 3.031951, 1.9975318, -0.49620497)
+text = "WASD or Arrow Keys to move.
+Turn with the mouse.
+Press E to start writing a word,
+ and Enter to submit."
+font = ExtResource("5_tbgi4")
+font_size = 64
+
+[node name="Wall4" type="StaticBody3D" parent="IntroGeometry/Tutorial Area" unique_id=415640179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14454603, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="IntroGeometry/Tutorial Area/Wall4" unique_id=2124963682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 4.5)
+mesh = SubResource("BoxMesh_8hru2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="IntroGeometry/Tutorial Area/Wall4" unique_id=412224558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 4.5)
+shape = SubResource("BoxShape3D_tefeu")
+
+[node name="Wall5" type="StaticBody3D" parent="IntroGeometry/Tutorial Area" unique_id=1486322372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.144544, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="IntroGeometry/Tutorial Area/Wall5" unique_id=1461919930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 4.5)
+mesh = SubResource("BoxMesh_8hru2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="IntroGeometry/Tutorial Area/Wall5" unique_id=1590231805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 4.5)
+shape = SubResource("BoxShape3D_tefeu")
+
+[node name="Wall6" type="StaticBody3D" parent="IntroGeometry/Tutorial Area" unique_id=1214586209]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.14454603, 0, -1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="IntroGeometry/Tutorial Area/Wall6" unique_id=1607752681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 3)
+mesh = SubResource("BoxMesh_o6xl0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="IntroGeometry/Tutorial Area/Wall6" unique_id=1294913820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 3)
+shape = SubResource("BoxShape3D_o6xl0")
+
+[node name="Lobby" type="Node3D" parent="IntroGeometry" unique_id=189679981]
+
+[node name="DiagonalWall" type="StaticBody3D" parent="IntroGeometry/Lobby" unique_id=1051360177]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 6.226327, 0, 9.410249)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="IntroGeometry/Lobby/DiagonalWall" unique_id=1758979763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 4.5)
+mesh = SubResource("BoxMesh_8hru2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="IntroGeometry/Lobby/DiagonalWall" unique_id=636511905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 4.5)
+shape = SubResource("BoxShape3D_tefeu")
+
+[node name="DiagonalWall2" type="StaticBody3D" parent="IntroGeometry/Lobby" unique_id=1084307659]
+transform = Transform3D(0.7071067, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071067, -0.15319633, 0, 9.410249)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="IntroGeometry/Lobby/DiagonalWall2" unique_id=1717499233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 4.5)
+mesh = SubResource("BoxMesh_8hru2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="IntroGeometry/Lobby/DiagonalWall2" unique_id=325088611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 4.5)
+shape = SubResource("BoxShape3D_tefeu")
+
+[node name="DiagonalWall3" type="StaticBody3D" parent="IntroGeometry/Lobby" unique_id=1940727874]
+transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, -0.15319633, 0, 29.410248)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="IntroGeometry/Lobby/DiagonalWall3" unique_id=1872092801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 4.5)
+mesh = SubResource("BoxMesh_8hru2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="IntroGeometry/Lobby/DiagonalWall3" unique_id=1721979887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 4.5)
+shape = SubResource("BoxShape3D_tefeu")
+
+[node name="DiagonalWall4" type="StaticBody3D" parent="IntroGeometry/Lobby" unique_id=356116449]
+transform = Transform3D(-0.70710665, 0, 0.7071069, 0, 1, 0, -0.7071069, 0, -0.70710665, 6.226327, 0, 29.410248)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="IntroGeometry/Lobby/DiagonalWall4" unique_id=945862292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 4.5)
+mesh = SubResource("BoxMesh_8hru2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="IntroGeometry/Lobby/DiagonalWall4" unique_id=366679483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 4.5)
+shape = SubResource("BoxShape3D_tefeu")
+
+[node name="FontPuzzles" type="Node3D" parent="." unique_id=2072875544]
+
+[node name="Yellow" type="StaticBody3D" parent="FontPuzzles" unique_id=542142300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.545807, 3.4049149, 27.561731)
 script = ExtResource("2_0wfyh")
-solution = "gateway"
+solution = "reading"
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Gate" unique_id=901372193]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FontPuzzles/Yellow" unique_id=1416418115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.231971, -1.5740249, 2.0954235)
+mesh = SubResource("BoxMesh_tbgi4")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Gate/StaticBody3D" unique_id=774153038]
-transform = Transform3D(0.99272424, 0, -0.12041021, 0, 1, 0, 0.12041021, 0, 0.99272424, -4.757573, 1.2227082, 2.5189404)
-mesh = SubResource("BoxMesh_5sdr6")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FontPuzzles/Yellow" unique_id=62533777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.231971, -1.5740249, 2.0954235)
+shape = SubResource("BoxShape3D_tbgi4")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Gate/StaticBody3D" unique_id=1300313248]
-transform = Transform3D(0.99272424, 0, -0.12041021, 0, 1, 0, 0.12041021, 0, 0.99272424, -4.757573, 1.2227082, 2.5189404)
-shape = SubResource("BoxShape3D_sugp2")
+[node name="Label3D" type="Label3D" parent="FontPuzzles/Yellow" unique_id=2101683366]
+transform = Transform3D(1, 8.742278e-08, 8.742278e-08, 8.742278e-08, -1, 7.642742e-15, 8.742278e-08, 0, -1, -3.1680493, -1.4024682, 1.4969177)
+modulate = Color(0.3933107, 0.5835699, 0.2340101, 1)
+text = "READING"
+font = ExtResource("5_tbgi4")
+font_size = 256
+
+[node name="Visual" type="StaticBody3D" parent="FontPuzzles" unique_id=701560990]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.545807, 3.4049149, 15.561731)
+script = ExtResource("2_0wfyh")
+solution = "visual"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FontPuzzles/Visual" unique_id=1338147290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.231971, -1.5740249, 2.0954235)
+mesh = SubResource("BoxMesh_tbgi4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FontPuzzles/Visual" unique_id=728038107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.231971, -1.5740249, 2.0954235)
+shape = SubResource("BoxShape3D_tbgi4")
+
+[node name="Label3D" type="Label3D" parent="FontPuzzles/Visual" unique_id=408880765]
+transform = Transform3D(-1, -1.7484555e-07, 0, -1.7484555e-07, 1, -1.1464113e-14, 0, -1.1464113e-14, -1, -3.1680489, -1.4024682, 1.4969177)
+text = "visual"
+font = ExtResource("5_tbgi4")
+font_size = 128
+
+[node name="AudioPuzzles" type="Node3D" parent="." unique_id=253292923]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 3.4049149, 19.237488)
+script = ExtResource("2_0wfyh")
+solution = "audio"
+
+[node name="Hearing" type="StaticBody3D" parent="AudioPuzzles" unique_id=209455693]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.3242435, 0, 0.5458069)
+script = ExtResource("2_0wfyh")
+solution = "hearing"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AudioPuzzles/Hearing" unique_id=1276747048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.231971, -1.5740249, 2.0954235)
+mesh = SubResource("BoxMesh_tbgi4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AudioPuzzles/Hearing" unique_id=797628761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.231971, -1.5740249, 2.0954235)
+shape = SubResource("BoxShape3D_tbgi4")
+
+[node name="AudioSymbol" type="Label3D" parent="AudioPuzzles/Hearing" unique_id=2132404534]
+transform = Transform3D(1, 8.742278e-08, 8.742278e-08, 8.742278e-08, -1, 7.642742e-15, 8.742278e-08, 0, -1, -3.1680493, -1.4024682, 1.4969177)
+modulate = Color(0.3933107, 0.5835699, 0.2340101, 1)
+text = "🔊"
+font = ExtResource("5_tbgi4")
+font_size = 256
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="AudioPuzzles/Hearing" unique_id=1900294193]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.3242435, 0, 0.5458069)
+stream = ExtResource("5_tefeu")
+attenuation_model = 2
+volume_db = -30.0
+autoplay = true
+max_distance = 8.0
+parameters/looping = true
+script = SubResource("GDScript_sugp2")
+
+[node name="Literature" type="StaticBody3D" parent="AudioPuzzles" unique_id=946930416]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.3242416, 0, -31.454193)
+script = ExtResource("2_0wfyh")
+solution = "literature"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AudioPuzzles/Literature" unique_id=103789856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.231971, -1.5740249, 2.0954235)
+mesh = SubResource("BoxMesh_tbgi4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AudioPuzzles/Literature" unique_id=1024071800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.231971, -1.5740249, 2.0954235)
+shape = SubResource("BoxShape3D_tbgi4")
+
+[node name="AudioSymbol" type="Label3D" parent="AudioPuzzles/Literature" unique_id=413950342]
+transform = Transform3D(1, 8.742278e-08, 8.742278e-08, 8.742278e-08, -1, 7.642742e-15, 8.742278e-08, 0, -1, -3.1680493, -1.4024682, 1.4969177)
+modulate = Color(0.3933107, 0.5835699, 0.2340101, 1)
+text = "🔊"
+font = ExtResource("5_tbgi4")
+font_size = 256
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="AudioPuzzles/Literature" unique_id=441943753]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.3242435, 0, 0.5458069)
+stream = ExtResource("7_ya4ey")
+attenuation_model = 2
+volume_db = -30.0
+autoplay = true
+max_distance = 8.0
+parameters/looping = true
+script = SubResource("GDScript_sugp2")
+
+[node name="Hidden" type="StaticBody3D" parent="AudioPuzzles" unique_id=1869854451]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.3242416, 0, -23.454193)
+script = ExtResource("2_0wfyh")
+solution = "hidden"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AudioPuzzles/Hidden" unique_id=1335185045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.231971, -1.5740249, 2.0954235)
+mesh = SubResource("BoxMesh_tbgi4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AudioPuzzles/Hidden" unique_id=2033534720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.231971, -1.5740249, 2.0954235)
+shape = SubResource("BoxShape3D_tbgi4")
+
+[node name="AudioSymbol" type="Label3D" parent="AudioPuzzles/Hidden" unique_id=31114676]
+transform = Transform3D(-1.3113414e-07, -7.1054274e-15, 0.99999994, 8.742275e-08, -0.9999999, 6.2117614e-22, 0.99999994, 8.742276e-08, 1.3113416e-07, -15.868053, -0.30206823, -2.9030514)
+modulate = Color(0.3933107, 0.5835699, 0.2340101, 1)
+text = "🔊"
+font = ExtResource("5_tbgi4")
+font_size = 256
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="AudioPuzzles/Hidden" unique_id=879323924]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -17.324244, 0, -2.4541912)
+stream = ExtResource("7_choun")
+attenuation_model = 2
+volume_db = -30.0
+autoplay = true
+max_distance = 8.0
+parameters/looping = true
+script = SubResource("GDScript_sugp2")
+
+[node name="Whisper" type="StaticBody3D" parent="AudioPuzzles" unique_id=1365264348]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.3242435, 0, -7.454193)
+script = ExtResource("2_0wfyh")
+solution = "whisper"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AudioPuzzles/Whisper" unique_id=794514014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.231971, -1.5740249, 2.0954235)
+mesh = SubResource("BoxMesh_tbgi4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AudioPuzzles/Whisper" unique_id=659528555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.231971, -1.5740249, 2.0954235)
+shape = SubResource("BoxShape3D_tbgi4")
+
+[node name="AudioSymbol" type="Label3D" parent="AudioPuzzles/Whisper" unique_id=447022328]
+transform = Transform3D(1, 8.742278e-08, 8.742278e-08, 8.742278e-08, -1, 7.642742e-15, 8.742278e-08, 0, -1, -3.1680493, -1.4024682, 1.4969177)
+modulate = Color(0.3933107, 0.5835699, 0.2340101, 1)
+text = "🔊"
+font = ExtResource("5_tbgi4")
+font_size = 256
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="AudioPuzzles/Whisper" unique_id=540579680]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.3242435, 0, 0.5458069)
+stream = ExtResource("7_o6xl0")
+attenuation_model = 2
+volume_db = -40.0
+autoplay = true
+max_distance = 6.0
+parameters/looping = true
+script = SubResource("GDScript_sugp2")
+
+[node name="Overlapping" type="StaticBody3D" parent="AudioPuzzles" unique_id=1610595669]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.324236, 0, -15.142377)
+script = ExtResource("2_0wfyh")
+solution = "overlapping"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AudioPuzzles/Overlapping" unique_id=1122197798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.231971, -1.5740249, 2.0954235)
+mesh = SubResource("BoxMesh_tbgi4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AudioPuzzles/Overlapping" unique_id=1493316791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.231971, -1.5740249, 2.0954235)
+shape = SubResource("BoxShape3D_tbgi4")
+
+[node name="AudioSymbol" type="Label3D" parent="AudioPuzzles/Overlapping" unique_id=2042083428]
+transform = Transform3D(1, 8.742278e-08, 8.742277e-08, 8.742278e-08, -1, 7.642742e-15, 8.742277e-08, 0, -1, -2.1680489, -1.4024682, 1.4969196)
+modulate = Color(0.3933107, 0.5835699, 0.2340101, 1)
+text = "🔊"
+font = ExtResource("5_tbgi4")
+font_size = 256
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="AudioPuzzles/Overlapping" unique_id=1601555060]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.16156, 0, 0.5458107)
+stream = ExtResource("8_85g3d")
+attenuation_model = 2
+volume_db = -30.0
+autoplay = true
+max_distance = 8.0
+parameters/looping = true
+script = SubResource("GDScript_sugp2")
+
+[node name="Simultaneous" type="StaticBody3D" parent="AudioPuzzles" unique_id=547958381]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.324236, 0, -15.142377)
+script = ExtResource("2_0wfyh")
+solution = "simultaneous"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AudioPuzzles/Simultaneous" unique_id=650424365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.231971, -1.5740249, 2.0954235)
+mesh = SubResource("BoxMesh_tbgi4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AudioPuzzles/Simultaneous" unique_id=1016230806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.231971, -1.5740249, 2.0954235)
+shape = SubResource("BoxShape3D_tbgi4")
+
+[node name="AudioSymbol" type="Label3D" parent="AudioPuzzles/Simultaneous" unique_id=17572509]
+transform = Transform3D(1, 8.742278e-08, 8.742277e-08, 8.742278e-08, -1, 7.642742e-15, 8.742277e-08, 0, -1, -4.168049, -1.4024682, 1.4969196)
+modulate = Color(0.3933107, 0.5835699, 0.2340101, 1)
+text = "🔊"
+font = ExtResource("5_tbgi4")
+font_size = 256
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="AudioPuzzles/Simultaneous" unique_id=1567455334]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.477583, 0, 0.58195496)
+stream = ExtResource("9_choun")
+attenuation_model = 2
+volume_db = -30.0
+autoplay = true
+max_distance = 8.0
+parameters/looping = true
+script = SubResource("GDScript_sugp2")
+
+[node name="Geometry" type="Node3D" parent="AudioPuzzles" unique_id=1724579142]
+
+[node name="Wall4" type="StaticBody3D" parent="AudioPuzzles/Geometry" unique_id=1809270233]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3.3374863, -3.4049149, -1.5163536)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AudioPuzzles/Geometry/Wall4" unique_id=1135460489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8146973e-06, 2.5, 8.500001)
+mesh = SubResource("BoxMesh_85g3d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AudioPuzzles/Geometry/Wall4" unique_id=346452172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8146973e-06, 2.5, 8.500001)
+shape = SubResource("BoxShape3D_choun")
+
+[node name="Wall6" type="StaticBody3D" parent="AudioPuzzles/Geometry" unique_id=216510240]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3.3374872, -3.4049149, -22.516354)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AudioPuzzles/Geometry/Wall6" unique_id=636469134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.722046e-06, 2.5, 8.5)
+mesh = SubResource("BoxMesh_85g3d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AudioPuzzles/Geometry/Wall6" unique_id=2100426867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8146973e-06, 2.5, 8.500001)
+shape = SubResource("BoxShape3D_choun")
+
+[node name="Wall5" type="StaticBody3D" parent="AudioPuzzles/Geometry" unique_id=1736675096]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.6625137, -3.4049149, -1.5163536)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AudioPuzzles/Geometry/Wall5" unique_id=2066849558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.722046e-06, 2.5, 18.5)
+mesh = SubResource("BoxMesh_ya4ey")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AudioPuzzles/Geometry/Wall5" unique_id=1126994821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.722046e-06, 2.5, 18.5)
+shape = SubResource("BoxShape3D_ya4ey")
+
+[node name="Wall7" type="StaticBody3D" parent="AudioPuzzles/Geometry" unique_id=9465289]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -3.6625118, -3.4049149, -39.516354)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AudioPuzzles/Geometry/Wall7" unique_id=762251162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.722046e-06, 2.5, 18.5)
+mesh = SubResource("BoxMesh_ya4ey")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AudioPuzzles/Geometry/Wall7" unique_id=969781817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.722046e-06, 2.5, 18.5)
+shape = SubResource("BoxShape3D_ya4ey")
+
+[node name="HiddenWall" type="MeshInstance3D" parent="AudioPuzzles/Geometry" unique_id=360110971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.358346, -0.9268222, -19.5)
+mesh = SubResource("BoxMesh_trceg")
+
+[node name="Wall" type="StaticBody3D" parent="AudioPuzzles/Geometry" unique_id=407891450]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.23749, -3.4049149, -23.571808)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AudioPuzzles/Geometry/Wall" unique_id=5287173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 4.5)
+mesh = SubResource("BoxMesh_8hru2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AudioPuzzles/Geometry/Wall" unique_id=1386351660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 4.5)
+shape = SubResource("BoxShape3D_tefeu")
+
+[node name="Wall2" type="StaticBody3D" parent="AudioPuzzles/Geometry" unique_id=989122203]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.237489, -3.4049149, -17.571808)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AudioPuzzles/Geometry/Wall2" unique_id=1633388858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 4.5)
+mesh = SubResource("BoxMesh_8hru2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AudioPuzzles/Geometry/Wall2" unique_id=594479679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 4.5)
+shape = SubResource("BoxShape3D_tefeu")
+
+[node name="Wall3" type="StaticBody3D" parent="AudioPuzzles/Geometry" unique_id=361999207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.23749, -3.4049149, -23.571808)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AudioPuzzles/Geometry/Wall3" unique_id=163037566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 3)
+mesh = SubResource("BoxMesh_o6xl0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AudioPuzzles/Geometry/Wall3" unique_id=1617442632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 3)
+shape = SubResource("BoxShape3D_o6xl0")
+
+[node name="End" type="AudioStreamPlayer3D" parent="AudioPuzzles" unique_id=1139041999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15334892, 0, -38.724335)
+stream = ExtResource("12_eb6dy")
+attenuation_model = 2
+volume_db = -30.0
+autoplay = true
+max_distance = 8.0
+parameters/looping = true
+script = SubResource("GDScript_sugp2")
