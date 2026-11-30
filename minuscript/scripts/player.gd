@@ -87,13 +87,15 @@ func _on_line_edit_text_submitted(new_text: String) -> void:
 # @param found_puzzle: the puzzle that was just solved.
 func found_puzzle(found_puzzle: Puzzle) -> void:
 	print("Player registered that puzzle was found.")
-	found_puzzle.destroy(self)
+	found_puzzle.destroy()
+	GM.deleted_dict[found_puzzle.solution] = true
 	GM.word_dict.erase(found_puzzle.solution.to_lower())
+	GM.call_deferred("save_game")
 
 # Function to safely switch between states, ensuring correct behavior.
 # @param new_state: the state to switch to.
 func switch_state(new_state: States):
-	
+
 	# Behaviors that happen when exiting the current state.
 	match current_state:
 		States.MOVING:
