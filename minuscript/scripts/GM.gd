@@ -13,7 +13,10 @@ func _ready() -> void:
 
 func word_input(word: String) -> void:
 	var lower_word = word.to_lower()
-	print("Player inputted: " + lower_word)
+	if (lower_word == "reset"):
+		deleted_dict.clear()
+		save_game()
+		get_tree().quit()
 	if (word_dict.get(lower_word)):
 		print("Puzzle found!")
 		puzzle_found.emit(word_dict.get(lower_word))
