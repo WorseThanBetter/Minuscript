@@ -4,6 +4,7 @@ Small language-based cryptic puzzle game, created for CS 193.
 THE PROBLEM
 I'm a huge fan of puzzle games. I also get really pedantic about people's spelling (even though I'm not great myself!) 
 I want to create a small puzzle game that forces players to spell words, while also (hopefully) having fun!
+- (The final product isn't great at solely testing spelling. While developing, I found it interesting to explore other aspects of language too, like reading, so tried to integrate those as well).
 
 HOW IT WORKS
 Minuscript is made in Godot 4.7, and utilizes all of its features. It has three main .gd scripts: player.gd, puzzle.gd, and GM.gd. 
@@ -14,6 +15,9 @@ Minuscript is made in Godot 4.7, and utilizes all of its features. It has three 
     -  This script stores all of the puzzles in a word_dict Dictionary, and all correct inputted words stoed in a deleted_dict Dictionary.
     - GM gets called by the player script whenever a word is inputted, checks the word_dict, and outputs a global signal saying what word was found (if any). 
     - GM has a save_game and load_game functions for data storage; it can track what puzzles you've already solved, and remove them from the game upon next load using the data from deleted_dict. (Doesn't save the player's position).
+  
+  Overcomplicated updated system diagram:
+<img width="646" height="542" alt="SystemDiagram drawio" src="https://github.com/user-attachments/assets/52fab94c-63e5-442b-8b69-2e1935120043" />
 
 Tech Stack
 - Godot 4.7; GDScript
@@ -21,15 +25,15 @@ Tech Stack
 
 
 CLONING INSTRUCTIONS
-You should be able to simply download the Minuscript.exe file from the minuscript folder and run it on a Windows computer (Unless I've horribly messed up). It should tell you most of the controls in-game.
+You should be able to simply download the Minuscript.exe file from the minuscript folder and run it on a Windows computer (Unless I've horribly messed up). If Windows blocks the game from running, hit 'run anyways'. It should tell you most of the controls in-game.
 - Type "reset" to delete your user data and close the game.
 - Hit ESC to toggle mouse locking.
 
-Can't really give a text example of it working here. Consult the demo video for details!
+Due to the nature of the program, I can't really give a text example of it working here... Consult the demo video for details!
 
 
 DEMO
-https://youtu.be/cAk7UleudoM
+https://youtu.be/o0Us4fZFNik
 
 ROADMAP
 - [x] Set up the git repo and empty Godot project.
@@ -41,3 +45,6 @@ ROADMAP
 - [x] Create basic level design with puzzle ideas included.
     - [x] Schedule Feature of further level design completed!
 - [x] Very, very basic visual polish. (A skybox, the visuals needed for puzzle design)
+- [] Textures & Particle Effects
+- [] Cryptic Secrets
+- [] Playtesting
