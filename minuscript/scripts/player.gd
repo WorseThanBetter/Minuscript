@@ -22,7 +22,7 @@ var movement_frozen: bool = false
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	GM.puzzle_found.connect(found_puzzle)
+	GM.puzzle_found.connect(_found_puzzle)
 	
 	
 func _physics_process(delta: float) -> void:
@@ -46,6 +46,7 @@ func _physics_process(delta: float) -> void:
 			
 	#player input
 	if (!movement_frozen):
+		
 		# Handle jump.
 		if Input.is_action_just_pressed("jump") and is_on_floor():
 			velocity.y = JUMP_VELOCITY
@@ -85,7 +86,7 @@ func _on_line_edit_text_submitted(new_text: String) -> void:
 
 # Called from GM when the player submits a valid word.
 # @param found_puzzle: the puzzle that was just solved.
-func found_puzzle(found_puzzle: Puzzle) -> void:
+func _found_puzzle(found_puzzle: Puzzle) -> void:
 	print("Player registered that puzzle was found.")
 	found_puzzle.destroy()
 	GM.deleted_dict[found_puzzle.solution] = true
