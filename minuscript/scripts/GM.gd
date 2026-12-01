@@ -14,22 +14,22 @@ func _ready() -> void:
 func word_input(word: String) -> void:
 	var lower_word = word.to_lower()
 	if (lower_word == "reset"):
-		deleted_dict.clear()
-		save_game()
-		get_tree().quit()
+		DirAccess.remove_absolute("user://minuscriptsavegame.save")
+		get_tree().reload_current_scene()
 	if (word_dict.get(lower_word)):
 		print("Puzzle found!")
 		puzzle_found.emit(word_dict.get(lower_word))
 	
 # Saves the word dict to a file on the computer.
 func save_game():
-	var save_file = FileAccess.open("user://minuscriptsavegame.save", FileAccess.WRITE)
-	var json_string = JSON.stringify(deleted_dict, "\t")
-	if save_file:
-		save_file.store_string(json_string)
-		save_file.close()
-	else:
-		push_error("Failed to save file! Uh oh!")
+	if (deleted_dict.size() > 0):
+		var save_file = FileAccess.open("user://minuscriptsavegame.save", FileAccess.WRITE)
+		var json_string = JSON.stringify(deleted_dict, "\t")
+		if save_file:
+			save_file.store_string(json_string)
+			save_file.close()
+		else:
+			push_error("Failed to save file! Uh oh!")
 
 # Reads a file on the computer and deletes the appropriate puzzles. Done in a roundabout way.
 func load_game():
@@ -45,11 +45,15 @@ func load_game():
 	var parse_result = json.parse(newDict)
 	if (parse_result != OK):
 		print("JSON Parse Error: ", json.get_error_message(), " at line ", json.get_error_line())
-		
+	
 	deleted_dict = json.data
 	
 	if !(deleted_dict is Dictionary):
 		push_error("Save file data is not a Dictionary!")
+		return
+	
+	if (deleted_dict == null):
+		push_error("Empty save file!")
 		return
 
 	for key in deleted_dict.keys():
