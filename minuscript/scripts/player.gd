@@ -15,7 +15,10 @@ var current_state = States.MOVING
 
 @onready var camera: Camera3D = $neck_horizontal/neck_vertical/camera
 @onready var line_edit: LineEdit = $Control/LineEdit
-#@onready var raycast: RayCast3D = $neck_horizontal/neck_vertical/raycast
+
+@onready var good_input: AudioStreamPlayer3D = $GoodInput
+@onready var bad_input: AudioStreamPlayer3D = $BadInput
+@onready var rich_text_label: RichTextLabel = $Control/RichTextLabel
 
 var camera_direction: Vector3 = Vector3.ZERO
 var movement_frozen: bool = false
@@ -26,7 +29,9 @@ func _ready() -> void:
 	
 	
 func _physics_process(delta: float) -> void:
-
+	# -1 because there's a puzzle somewhere I can't find :/
+	rich_text_label.text = "Puzzles left: " + str(GM.word_dict.size() - 1)
+	
 	if Input.is_action_just_pressed("escape"):
 		if current_state == States.MENU:
 			switch_state(States.MOVING)
@@ -78,11 +83,17 @@ func _input(event):
 			var rotation_angles = Vector3(neck_vertical.rotation.x, neck_horizontal.rotation.y, 0)
 			camera_direction = Basis.from_euler(rotation_angles) * Vector3.FORWARD
 
-
+# Called when a word is submitted; calls a function in GM to check validity.
 func _on_line_edit_text_submitted(new_text: String) -> void:
-	GM.word_input(new_text)
+	var check = GM.word_input(new_text)
 	line_edit.clear()
 	switch_state(States.MOVING)
+	# Sound effects
+	if check:
+		good_input.play()
+	else:
+		bad_input.play()
+		
 
 # Called from GM when the player submits a valid word.
 # @param found_puzzle: the puzzle that was just solved.

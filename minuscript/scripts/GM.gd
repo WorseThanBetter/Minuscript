@@ -11,14 +11,16 @@ func _ready() -> void:
 	call_deferred("load_game")
 	
 
-func word_input(word: String) -> void:
+func word_input(word: String) -> bool:
 	var lower_word = word.to_lower()
 	if (lower_word == "reset"):
 		DirAccess.remove_absolute("user://minuscriptsavegame.save")
-		get_tree().reload_current_scene()
+		get_tree().quit()
 	if (word_dict.get(lower_word)):
 		print("Puzzle found!")
 		puzzle_found.emit(word_dict.get(lower_word))
+		return true
+	return false
 	
 # Saves the word dict to a file on the computer.
 func save_game():

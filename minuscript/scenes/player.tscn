@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cq2dcgivob5ed"]
 
 [ext_resource type="Script" uid="uid://cx4f4qpdum5od" path="res://scripts/player.gd" id="1_4flbx"]
+[ext_resource type="AudioStream" uid="uid://dqjosrlc1gpfx" path="res://assets/GoodInput.mp3" id="2_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://bxy0ajsqlavvq" path="res://assets/BadInput.mp3" id="3_dqkch"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hd2bn"]
 
@@ -42,5 +44,21 @@ theme_override_font_sizes/font_size = 32
 max_length = 24
 selecting_enabled = false
 deselect_on_focus_loss_enabled = false
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control" unique_id=1844032294]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 22.0
+offset_right = 226.0
+offset_bottom = 131.0
+text = "Puzzles Left:"
+
+[node name="GoodInput" type="AudioStreamPlayer3D" parent="." unique_id=1361155335]
+stream = ExtResource("2_qhqgy")
+volume_db = -30.0
+
+[node name="BadInput" type="AudioStreamPlayer3D" parent="." unique_id=223104068]
+stream = ExtResource("3_dqkch")
+volume_db = -30.0
 
 [connection signal="text_submitted" from="Control/LineEdit" to="." method="_on_line_edit_text_submitted"]
